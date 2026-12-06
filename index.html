@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Lumen – your start page for gaming and everything else</title>
-<meta name="description" content="Lumen is a free start page app for Windows: your games, a built-in browser with an ad blocker, an AI companion, widgets and themes. Download it here.">
+<meta name="description" content="Lumen is a free start page app for Windows (and Linux, in beta): your games, a built-in browser with an ad blocker, an AI companion, widgets and themes. Download it here.">
 <link rel="icon" href="assets/favicon.ico">
 <meta property="og:title" content="Lumen">
 <meta property="og:description" content="Your games, a built-in browser with an ad blocker, an AI companion and widgets, in one beautiful start page for Windows.">
@@ -40,6 +40,7 @@
         <div class="cmd"><code id="installCmd">powershell -ExecutionPolicy Bypass -c "irm https://olik0495.github.io/lumen/install.ps1 | iex"</code><button class="btn primary" type="button" id="copyCmd">Copy</button></div>
       </div>
       <small>Prefer a zip file? <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="browser"><span id="dlLabel">Download Lumen</span></a> (<span id="dlSize">about 150 MB</span>) · or <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="plain">without the built-in browser</a></small>
+      <small class="linux-dl">On Linux? <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="appimage">AppImage</a> (most distributions) · <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="deb">.deb</a> (Ubuntu, Linux Mint, Debian, Pop!_OS) <span class="beta">beta</span></small>
     </div>
     <div class="shot"><img src="assets/lumen-dark.jpg" alt="Lumen's start page: a clock, a search box, your games with their cover art, link tiles for YouTube, Gmail, Spotify, Discord and more, and the Free games &amp; deals widget on a purple glowing background" width="1440" height="900"></div>
   </div>
@@ -101,6 +102,7 @@
       <p class="sub">Anything else? Click the lightbulb at the top of Lumen to send us a question or an idea.</p>
       <div class="faq">
         <details><summary>Is Lumen free?</summary><p>Yes, completely. The AI features use your own AI account, or a free AI that runs on your PC; see below.</p></details>
+        <details><summary>Does Lumen work on Linux?</summary><p>Yes, in beta, on 64-bit PCs. Download the <b>AppImage</b> (works on most distributions: allow it to run as a program, then open it; Lumen adds itself to your app menu; on Ubuntu 24.04 or newer it first needs <code>sudo apt install libfuse2t64</code>) or the <b>.deb</b> for Ubuntu, Linux Mint, Debian and Pop!_OS (no extra step). Lumen updates itself there too. Your Steam games, "Now playing", PC stats and starting when you log in all work the Linux way; Epic and Roblox games aren't on Linux, so they're not shown. Saved passwords and AI keys use your system's keyring (like GNOME Keyring or KWallet).</p></details>
         <details><summary>Which download should I pick?</summary><p>The big <b>Download Lumen</b> button gets the full Lumen, with the built-in browser and its ad blocker. If you'd rather keep using Chrome, Edge or Firefox for websites, choose <b>Lumen without the built-in browser</b>: links then open in your normal browser.</p></details>
         <details><summary>Is it safe? Does it collect my data?</summary><p>Lumen keeps your links, settings and history only on your PC. It doesn't have accounts, ads or tracking. AI keys you add are encrypted by Windows and only sent to the AI service you pick.</p></details>
         <details><summary>Does Lumen save my passwords?</summary><p>If you want it to. When you sign in to a site, Lumen offers to save the login. Passwords are encrypted by Windows and never leave your PC. To sign in later, click the login box and pick your account. You can bring your passwords over from Chrome, Edge or Firefox with a file, in <b>Settings → Privacy</b>.</p></details>

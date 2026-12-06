@@ -107,3 +107,7 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 28px 0 40
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 :focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; border-radius: 8px; }
 h1, h2 { font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+/* Linux downloads (beta) */
+.linux-dl { display: block; margin-top: 6px; }
+.linux-dl .beta { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 99px; font-size: .8em; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; background: color-mix(in srgb, currentColor 14%, transparent); }

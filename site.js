@@ -14,7 +14,7 @@ document.getElementById('copyCmd').addEventListener('click', async e => {
     const rel = await r.json();
     const version = String(rel.tag_name || '').replace(/^v/, '');
     const find = re => (rel.assets || []).find(a => re.test(a.name));
-    const zips = { browser: find(/^Lumen-Browser-[\d.]+\.zip$/), plain: find(/^Lumen-[\d.]+\.zip$/) };
+    const zips = { browser: find(/^Lumen-Browser-[\d.]+\.zip$/), plain: find(/^Lumen-[\d.]+\.zip$/), appimage: find(/^Lumen-[\d.]+\.AppImage$/), deb: find(/^lumen_[\d.]+_amd64\.deb$/) };
     // (only a download from Lumen's own releases: never wherever an answer might point)
     const ours = z => z && typeof z.browser_download_url === 'string' && z.browser_download_url.startsWith('https://github.com/olik0495/lumen/releases/download/');
     document.querySelectorAll('[data-dl]').forEach(a => { const z = zips[a.dataset.dl]; if (ours(z)) a.href = z.browser_download_url; });
