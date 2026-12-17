@@ -47,6 +47,8 @@ h1 span { background: linear-gradient(90deg, #c4b5fd, #67e8f9 55%, #f9a8d4); -we
 .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .cta small { color: var(--muted); font-size: 14px; }
 .cta small a { color: var(--text); }
+.setup-dl { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 8px; text-align: center; }
+.setup-dl small { max-width: 520px; }
 
 .shot { margin: 56px auto 0; border-radius: 22px; padding: 10px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.03)); box-shadow: var(--shadow); max-width: 1060px; }
 .shot img { border-radius: 14px; width: 100%; height: auto; aspect-ratio: 1440 / 900; }

@@ -1,10 +1,3 @@
-// Copy the install line.
-document.getElementById('copyCmd').addEventListener('click', async e => {
-  const text = document.getElementById('installCmd').textContent;
-  try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied!'; }
-  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('installCmd')); getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent = 'Press Ctrl+C'; }
-  setTimeout(() => { e.target.textContent = 'Copy'; }, 2000);
-});
 // The download buttons always point at the newest version (asked from GitHub; if that fails they open the
 // releases page, where the zips are listed).
 (async () => {
@@ -14,7 +7,7 @@ document.getElementById('copyCmd').addEventListener('click', async e => {
     const rel = await r.json();
     const version = String(rel.tag_name || '').replace(/^v/, '');
     const find = re => (rel.assets || []).find(a => re.test(a.name));
-    const zips = { browser: find(/^Lumen-Browser-[\d.]+\.zip$/), plain: find(/^Lumen-[\d.]+\.zip$/), appimage: find(/^Lumen-[\d.]+\.AppImage$/), deb: find(/^lumen_[\d.]+_amd64\.deb$/) };
+    const zips = { browser: find(/^Lumen-Browser-[\d.]+\.zip$/), plain: find(/^Lumen-[\d.]+\.zip$/), appimage: find(/^Lumen-[\d.]+\.AppImage$/), deb: find(/^lumen_[\d.]+_amd64\.deb$/), setup: find(/^Lumen-Setup-[\d.]+\.exe$/) };
     // (only a download from Lumen's own releases: never wherever an answer might point)
     const ours = z => z && typeof z.browser_download_url === 'string' && z.browser_download_url.startsWith('https://github.com/olik0495/lumen/releases/download/');
     document.querySelectorAll('[data-dl]').forEach(a => { const z = zips[a.dataset.dl]; if (ours(z)) a.href = z.browser_download_url; });
@@ -24,6 +17,15 @@ document.getElementById('copyCmd').addEventListener('click', async e => {
       document.getElementById('dlLabel').textContent = 'Download Lumen ' + version;
     }
     if (zips.browser) document.getElementById('dlSize').textContent = `${Math.round(zips.browser.size / 1048576)} MB`;
+    if (zips.setup) document.getElementById('setupSize').textContent = `${Math.round(zips.setup.size / 1048576)} MB`;
+    // (a release without the installer yet: the button gets the zip, and says so)
+    if (!zips.setup && ours(zips.browser)) {
+      const b = document.querySelector('[data-dl="setup"]');
+      if (b) b.href = zips.browser.browser_download_url;
+      const note = document.querySelector('.setup-dl small');
+      if (note) note.innerHTML = `For Windows 10 and 11 (${Math.round(zips.browser.size / 1048576)} MB). Unzip it and open <b>Lumen.exe</b>. If Windows says “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>.`;
+    }
+    if (version) document.getElementById('setupLabel').textContent = 'Download Lumen ' + version;
     // What's new: the list at the top of the release notes.
     const notes = String(rel.body || '').split(/\r?\n/).filter(l => /^\s*[-*] /.test(l)).map(l => l.replace(/^\s*[-*] /, '').replace(/\*\*/g, ''));
     if (notes.length) {

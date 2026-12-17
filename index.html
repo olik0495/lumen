@@ -31,13 +31,9 @@
     <h1>Your start page for <span>gaming, browsing</span> and everything in between</h1>
     <p class="lede">Lumen opens with your PC and puts your games, favorite sites, a built-in browser with an ad blocker, and an AI companion called Lumi in one good-looking place.</p>
     <div class="cta" id="download">
-      <div class="install">
-        <h3>Install Lumen in one step</h3>
-        <ol>
-          <li>Press <kbd>Win</kbd> + <kbd>R</kbd> on your keyboard.</li>
-          <li>Paste this line and press <kbd>Enter</kbd>. Lumen downloads, installs itself and opens.</li>
-        </ol>
-        <div class="cmd"><code id="installCmd">powershell -ExecutionPolicy Bypass -c "irm https://olik0495.github.io/lumen/install.ps1 | iex"</code><button class="btn primary" type="button" id="copyCmd">Copy</button></div>
+      <div class="setup-dl">
+        <a class="btn primary big" href="https://github.com/olik0495/lumen/releases/latest" data-dl="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg><span id="setupLabel">Download Lumen</span></a>
+        <small>The installer for Windows 10 and 11 (<span id="setupSize">about 160 MB</span>). If Windows says “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>.</small>
       </div>
       <small>Prefer a zip file? <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="browser"><span id="dlLabel">Download Lumen</span></a> (<span id="dlSize">about 150 MB</span>) · or <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="plain">without the built-in browser</a></small>
       <small class="linux-dl">On Linux? <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="appimage">AppImage</a> (most distributions) · <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="deb">.deb</a> (Ubuntu, Linux Mint, Debian, Pop!_OS) <span class="beta">beta</span></small>
@@ -67,7 +63,7 @@
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
           <h3>Safe by design</h3><p>Updates are signed, so only real Lumen updates install. A red warning stops you before phishing, malware and scam sites (checked on your PC, nothing is sent anywhere), and Lumen always uses the secure version of a site. Your links, history, passwords and other personal files are encrypted on your PC. Extensions are checked before they’re added and kept away from private tabs. Websites can't open apps or pop-ups without your click, and backups from other people can't bring programs onto your PC.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
-          <h3>Installs in one step</h3><p>Paste one line into Windows' Run box and Lumen installs itself, with a Start menu entry, a desktop shortcut and Uninstall in Windows Settings.</p></div>
+          <h3>A real installer</h3><p>Download it, pick where Lumen goes, and it's installed in seconds, with a Start menu entry, an optional desktop shortcut and Uninstall in Windows Settings. No administrator rights needed.</p></div>
       </div>
     </div>
   </section>
@@ -88,10 +84,10 @@
       <h2>How to install</h2>
       <p class="sub">It takes about a minute, and there's nothing to set up.</p>
       <div class="steps">
-        <div class="step"><div><h3>Copy the install line</h3><p>Click <b>Copy</b> in the box at the top of this page.</p></div></div>
-        <div class="step"><div><h3>Paste it into Run</h3><p>Press <b>Win + R</b> (the Windows key and R together), paste the line with <b>Ctrl + V</b>, and press <b>Enter</b>.</p></div></div>
-        <div class="step"><div><h3>That's it</h3><p>A small window shows the progress. Lumen gets a Start menu entry and a desktop shortcut, opens by itself, and starts with Windows from then on (you can turn that off in Settings). No "Windows protected your PC" warning.</p></div></div>
-        <div class="step note"><div><h3>Or use the zip file</h3><p>Download the zip, right-click it, choose <b>Extract All…</b>, and open <b>Lumen.exe</b> in the folder. If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. If it blocks Lumen completely (Smart App Control), start <b>Lumen.exe</b> from the <code>app</code> folder instead.</p></div></div>
+        <div class="step"><div><h3>Download the installer</h3><p>Click <b>Download Lumen</b> at the top of this page and open <b>Lumen-Setup.exe</b>. Windows may say "Windows protected your PC" because Lumen isn't from a big company: click <b>More info</b>, then <b>Run anyway</b>.</p></div></div>
+        <div class="step"><div><h3>Pick where it goes</h3><p>The installer shows where Lumen will go (you can pick another folder) and whether you want a desktop shortcut. Click <b>Install</b>: it takes a few seconds, no administrator rights needed.</p></div></div>
+        <div class="step"><div><h3>That's it</h3><p>Click <b>Open Lumen</b>. Lumen has a Start menu entry (and a desktop shortcut if you wanted one), starts with Windows from then on (you can turn that off in Settings) and updates itself.</p></div></div>
+        <div class="step note"><div><h3>Or use the zip file</h3><p>Download the zip, right-click it, choose <b>Extract All…</b>, and open <b>Lumen.exe</b> in the folder. If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. If it blocks Lumen completely (Smart App Control), start <b>Lumen.exe</b> from the <code>app</code> folder instead: that one is always allowed.</p></div></div>
       </div>
     </div>
   </section>
@@ -103,6 +99,7 @@
       <div class="faq">
         <details><summary>Is Lumen free?</summary><p>Yes, completely. The AI features use your own AI account, or a free AI that runs on your PC; see below.</p></details>
         <details><summary>Does Lumen work on Linux?</summary><p>Yes, in beta, on 64-bit PCs. Download the <b>AppImage</b> (works on most distributions: allow it to run as a program, then open it; Lumen adds itself to your app menu; on Ubuntu 24.04 or newer it first needs <code>sudo apt install libfuse2t64</code>) or the <b>.deb</b> for Ubuntu, Linux Mint, Debian and Pop!_OS (no extra step). Lumen updates itself there too. Your Steam games, "Now playing", PC stats and starting when you log in all work the Linux way; Epic and Roblox games aren't on Linux, so they're not shown. Saved passwords and AI keys use your system's keyring (like GNOME Keyring or KWallet).</p></details>
+        <details><summary>Windows says "Windows protected your PC". Is the installer safe?</summary><p>Yes. Windows shows that for programs that aren't signed with a paid certificate, which Lumen doesn't have yet. Click <b>More info</b>, then <b>Run anyway</b>. The installer checks that its download isn't damaged before it installs anything, and it never asks for administrator rights. If Windows blocks it completely (Smart App Control), use the zip file instead (the link under the Download button): unzip it and open <b>Lumen.exe</b> in its <code>app</code> folder, which Windows always allows.</p></details>
         <details><summary>Which download should I pick?</summary><p>The big <b>Download Lumen</b> button gets the full Lumen, with the built-in browser and its ad blocker. If you'd rather keep using Chrome, Edge or Firefox for websites, choose <b>Lumen without the built-in browser</b>: links then open in your normal browser.</p></details>
         <details><summary>Is it safe? Does it collect my data?</summary><p>Lumen keeps your links, settings and history only on your PC, encrypted so they only open for your Windows account. It doesn't have accounts, ads or tracking. AI keys you add are encrypted by Windows and only sent to the AI service you pick.</p></details>
         <details><summary>Can I use Chrome extensions?</summary><p>Yes. Open an extension in the <a href="https://chromewebstore.google.com/">Chrome Web Store</a> inside Lumen and click <b>Add to Lumen</b>. Lumen checks that it really comes from the store and wasn’t changed, and tells you what it will be able to do before you add it. Extensions run in your website tabs, never in private tabs, can’t start programs on your PC, and only see your sign-ins and tabs on the sites they asked for. Most popular extensions work (ad blockers, dark mode, password managers…); a few that need parts of Chrome Lumen doesn’t have won’t. Manage them in <b>Settings → Browser</b>.</p></details>
@@ -111,9 +108,8 @@
         <details><summary>Do I need to pay for the AI?</summary><p>No. You can connect an account you already have (ChatGPT, Claude, Gemini, NVIDIA, Groq and more; NVIDIA’s build.nvidia.com gives free credits), or use LM Studio or Ollama to run a free AI on your own PC. Lumen works fine without any AI too.</p></details>
         <details><summary>How do updates work?</summary><p>Lumen checks for new versions by itself. When one is ready, Lumi asks if you want to update now; one click and Lumen restarts on the new version. You can also check in <b>Settings → General → Updates</b>.</p></details>
         <details><summary>Will it slow down my games?</summary><p>No. <b>Game mode</b> notices when you play: Lumen pauses its animations and background work, lowers its own priority so your game gets more of the PC, and lets unused browser tabs sleep to free memory. You can also pick a lighter graphics mode in <b>Settings → Look</b> for older PCs.</p></details>
-        <details><summary>How do I uninstall it?</summary><p>Installed with the install line: open Windows <b>Settings → Apps</b>, find <b>Lumen</b> and click <b>Uninstall</b>. It asks whether to keep your settings. Using the zip: turn off <b>Settings → General → Start with Windows</b> in Lumen, close it, and delete the Lumen folder (your settings are in <code>%APPDATA%\Lumen</code>).</p></details>
-        <details><summary>Is the install line safe?</summary><p>It's a small script on this website that downloads the newest Lumen from Lumen's own GitHub page, checks the download isn't damaged, and installs it in your user folder. It doesn't need administrator rights. You can <a href="install.ps1">read the script</a> before you run it.</p></details>
-        <details><summary>I want Lumen without the built-in browser</summary><p>Use this install line instead: <code>powershell -ExecutionPolicy Bypass -c "$env:LUMEN_EDITION='plain'; irm https://olik0495.github.io/lumen/install.ps1 | iex"</code></p></details>
+        <details><summary>How do I uninstall it?</summary><p>Installed with the installer: open Windows <b>Settings → Apps</b>, find <b>Lumen</b> and click <b>Uninstall</b>. It asks whether to keep your settings. Using the zip: turn off <b>Settings → General → Start with Windows</b> in Lumen, close it, and delete the Lumen folder (your settings are in <code>%APPDATA%\Lumen</code>).</p></details>
+        <details><summary>I want Lumen without the built-in browser</summary><p>Download the zip <a href="https://github.com/olik0495/lumen/releases/latest" data-dl="plain">without the built-in browser</a>, unzip it and open <b>Lumen.exe</b>. Links then open in your normal browser.</p></details>
       </div>
     </div>
   </section>
