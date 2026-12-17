@@ -14,16 +14,14 @@
     if (version) {
       document.getElementById('ver').textContent = 'Version ' + version;
       document.getElementById('footVer').textContent = version;
-      document.getElementById('dlLabel').textContent = 'Download Lumen ' + version;
     }
-    if (zips.browser) document.getElementById('dlSize').textContent = `${Math.round(zips.browser.size / 1048576)} MB`;
     if (zips.setup) document.getElementById('setupSize').textContent = `${Math.round(zips.setup.size / 1048576)} MB`;
     // (a release without the installer yet: the button gets the zip, and says so)
     if (!zips.setup && ours(zips.browser)) {
       const b = document.querySelector('[data-dl="setup"]');
       if (b) b.href = zips.browser.browser_download_url;
-      const note = document.querySelector('.setup-dl small');
-      if (note) note.innerHTML = `For Windows 10 and 11 (${Math.round(zips.browser.size / 1048576)} MB). Unzip it and open <b>Lumen.exe</b>. If Windows says “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>.`;
+      const note = document.getElementById('dlNote');
+      if (note) note.textContent = `For Windows 10 and 11 · ${Math.round(zips.browser.size / 1048576)} MB zip: unzip it and open Lumen.exe`;
     }
     if (version) document.getElementById('setupLabel').textContent = 'Download Lumen ' + version;
     // What's new: the list at the top of the release notes.
